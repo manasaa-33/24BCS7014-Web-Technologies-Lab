@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Placeholder</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ecf0f1;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            width: 350px;
+        }
+
+        .card-header {
+            height: 200px;
+            background-color: #eee;
+        }
+
+        .card-header img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+            display: block;
+        }
+
+        .card-content {
+            background-color: white;
+            padding: 30px;
+        }
+
+        .card-title {
+            height: 20px;
+            margin: 0;
+        }
+
+        .card-excerpt {
+            color: #777;
+            margin: 10px 0 20px;
+            line-height: 1.5;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-img {
+            border-radius: 50%;
+            overflow: hidden;
+            height: 40px;
+            width: 40px;
+            flex-shrink: 0;
+            background-color: #eee;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            margin-left: 10px;
+            width: 150px;
+        }
+
+        .author-info small {
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .animated-bg {
+            background-image: linear-gradient(
+                to right,
+                #f6f7f8 0%,
+                #edeef1 10%,
+                #f6f7f8 20%,
+                #f6f7f8 100%
+            );
+            background-size: 200% 100%;
+            animation: bgPos 1s linear infinite;
+        }
+
+        .animated-bg-text {
+            border-radius: 50px;
+            display: inline-block;
+            margin: 0;
+            height: 10px;
+            width: 100%;
+        }
+
+        .loading-line {
+            margin-bottom: 10px;
+        }
+
+        @keyframes bgPos {
+            0% {
+                background-position: 50% 0;
+            }
+            100% {
+                background-position: -150% 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="card-header animated-bg" id="header">
+        </div>
+
+        <div class="card-content">
+
+            <h3 class="card-title animated-bg animated-bg-text"
+                id="title">
+            </h3>
+
+            <p class="card-excerpt" id="excerpt">
+                <span class="animated-bg animated-bg-text loading-line"></span>
+                <span class="animated-bg animated-bg-text loading-line"></span>
+                <span class="animated-bg animated-bg-text loading-line"></span>
+            </p>
+
+            <div class="author">
+
+                <div class="profile-img animated-bg"
+                     id="profile_img">
+                </div>
+
+                <div class="author-info">
+
+                    <strong id="name"
+                        class="animated-bg animated-bg-text">
+                    </strong>
+
+                    <small id="date"
+                        class="animated-bg animated-bg-text">
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // Main image address
+        const mainImage =
+        "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800";
+
+        // Author profile image address
+        const profileImage =
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200";
+
+        const header = document.getElementById('header');
+        const title = document.getElementById('title');
+        const excerpt = document.getElementById('excerpt');
+        const profile_img = document.getElementById('profile_img');
+        const name = document.getElementById('name');
+        const date = document.getElementById('date');
+
+        const animated_bgs =
+        document.querySelectorAll('.animated-bg');
+
+        const animated_bg_texts =
+        document.querySelectorAll('.animated-bg-text');
+
+        setTimeout(getData, 2500);
+
+        function getData() {
+
+            header.innerHTML =
+            '<img src="' + mainImage + '" alt="Nature">';
+
+            title.innerHTML = 'Beautiful Nature';
+
+            excerpt.innerHTML =
+            'Explore the beauty of nature and discover amazing places around the world.';
+
+            profile_img.innerHTML =
+            '<img src="' + profileImage + '" alt="Author">';
+
+            name.innerHTML = 'John Doe';
+
+            date.innerHTML = 'December 18, 2026';
+
+            animated_bgs.forEach((bg) => {
+                bg.classList.remove('animated-bg');
+            });
+
+            animated_bg_texts.forEach((bg) => {
+                bg.classList.remove('animated-bg-text');
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
